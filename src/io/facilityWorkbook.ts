@@ -10,14 +10,14 @@
 // per-cu-m) → a final summary matrix totalling every source + shared overhead.
 //
 // ExcelJS is heavy, so it is dynamically imported only when export/import runs.
-import type { Workbook, Worksheet } from 'exceljs'
+import type { Workbook } from 'exceljs'
+import { IMPORT_LIMITS, assertFileSize, finiteNumber, hasOwn, loadWorkbookSafely, readKeyedCells, shortText } from './importGuards'
 import { compareAllSources, SHARED_DEFAULTS } from '../engine'
 import type { EngineInputs, SourceResult, SourceType } from '../engine'
 import { defaultsFor, initialState, resetInstance } from '../state'
 import type { AppState } from '../state'
 import { resolveDemand } from '../hooks/useCalculation'
-import { defaultAssumptions, WARDS, WARD_LABELS, MONTH_LABELS } from '../demand-engine'
-import type { WardKey } from '../demand-engine'
+import { defaultAssumptions, facilityTypesFor, STATES, WARDS, WARD_LABELS, MONTH_LABELS } from '../demand-engine'
 
 const SEVERITY = ['low', 'moderate', 'high'] as const
 const SEASONS = ['winter', 'summer', 'monsoon', 'autumn'] as const
@@ -571,11 +571,10 @@ function parseCell(def: FieldDef, cell: unknown): number | string | null {
     const opt = def.options?.find((o) => o.label.toLowerCase() === str.toLowerCase() || o.value.toLowerCase() === str.toLowerCase())
     return opt ? opt.value : (def.options?.[0].value ?? '')
   }
-  if (def.kind === 'text') return String((cell as { text?: string })?.text ?? cell ?? '')
+  if (def.kind === 'text') return shortText(String((cell as { text?: string })?.text ?? cell ?? ''))
   if (cell === null || cell === undefined || cell === '') return def.nullable ? null : 0
-  const raw = typeof cell === 'object' && cell !== null && 'result' in cell ? (cell as { result: unknown }).result : cell
-  const v = typeof raw === 'number' ? raw : Number(String(raw).replace(/[₹,\s%]/g, ''))
-  if (!Number.isFinite(v)) return def.nullable ? null : 0
+  const v = finiteNumber(cell)
+  if (v === null) return def.nullable ? null : 0
   return v / (def.scale ?? 1)
 }
 
@@ -583,16 +582,6 @@ function parseCell(def: FieldDef, cell: unknown): number | string | null {
 export interface FacilityImport { state: AppState; scenarios: FacilityScenarioIO[] }
 
 const INST_RE = /^(psa|lmo|cylinder|oc)\[(\d+)\]\.(.+)$/
-
-function readCells(ws: Worksheet): Map<string, unknown> {
-  const cells = new Map<string, unknown>()
-  ws.eachRow((row) => {
-    const key = row.getCell(1).value
-    if (typeof key !== 'string' || !key) return
-    cells.set(key, row.getCell(3).value)
-  })
-  return cells
-}
 
 function isRecognised(cells: Map<string, unknown>): boolean {
   const known = new Set<string>([...META_FIELDS.map((d) => d.key), ...SHARED_FIELDS.map((d) => `shared.${d.key}`)])
@@ -626,27 +615,28 @@ function cellsToState(cells: Map<string, unknown>): AppState {
   }
   for (const def of META_FIELDS) if (cells.has(def.key)) setMeta(def.key, parseCell(def, cells.get(def.key)))
 
+  // Only a state / facility type the demand model knows.
+  const adm = state.admissionsDemand
+  if (!STATES.includes(adm.state)) adm.state = initialState.admissionsDemand.state
+  const types = facilityTypesFor(adm.state)
+  if (!types.includes(adm.facilityType)) adm.facilityType = types[0] ?? ''
+
   // Ward-by-ward demand, from the expanded rows (patients · seasonality · edited
   // case-mix profiles). Assumptions start from defaults and edits overlay them.
-  const cellNum = (cell: unknown): number => {
-    if (cell === null || cell === undefined || cell === '') return 0
-    const raw = typeof cell === 'object' && cell !== null && 'result' in cell ? (cell as { result: unknown }).result : cell
-    const v = typeof raw === 'number' ? raw : Number(String(raw).replace(/[₹,\s%]/g, ''))
-    return Number.isFinite(v) ? v : 0
-  }
   const wp = state.wardsDemand.wardPatients as Record<string, number>
   const asm = state.wardsDemand.assumptions
   for (const [key, cell] of cells) {
+    const v = finiteNumber(cell) ?? 0
     if (key.startsWith('wardsDemand.wardPatients.')) {
-      wp[key.slice('wardsDemand.wardPatients.'.length)] = cellNum(cell)
+      const w = key.slice('wardsDemand.wardPatients.'.length)
+      if (WARDS.includes(w)) wp[w] = v
     } else if (key.startsWith('wardsDemand.season.')) {
-      const s = key.slice('wardsDemand.season.'.length) as keyof typeof asm.seasonality
-      if (s in asm.seasonality) asm.seasonality[s] = cellNum(cell)
+      const s = key.slice('wardsDemand.season.'.length)
+      if (hasOwn(asm.seasonality, s)) asm.seasonality[s as keyof typeof asm.seasonality] = v
     } else if (key.startsWith('wardsDemand.ward.')) {
       const [w, field, i] = key.slice('wardsDemand.ward.'.length).split('.')
-      const prof = asm.wards[w as WardKey]
-      if (prof && (field === 'flow' || field === 'duration' || field === 'mix')) {
-        ;(prof[field] as number[])[Number(i)] = cellNum(cell)
+      if (WARDS.includes(w) && (field === 'flow' || field === 'duration' || field === 'mix') && /^[0-2]$/.test(i ?? '')) {
+        asm.wards[w][field][Number(i)] = v
       }
     }
   }
@@ -659,7 +649,12 @@ function cellsToState(cells: Map<string, unknown>): AppState {
   const maxIdx: Record<SourceType, number> = { psa: -1, lmo: -1, cylinder: -1, oc: -1 }
   for (const key of cells.keys()) {
     const m = key.match(INST_RE)
-    if (m) maxIdx[m[1] as SourceType] = Math.max(maxIdx[m[1] as SourceType], Number(m[2]))
+    if (!m) continue
+    const source = m[1] as SourceType
+    if (Number(m[2]) >= IMPORT_LIMITS.unitsPerSource) {
+      throw new Error(`This workbook lists too many ${SOURCE_TITLE[source]} units (limit ${IMPORT_LIMITS.unitsPerSource}).`)
+    }
+    if (SOURCE_FIELDS[source].some((d) => d.key === m[3])) maxIdx[source] = Math.max(maxIdx[source], Number(m[2]))
   }
   for (const source of SOURCE_ORDER) {
     for (let i = 0; i <= maxIdx[source]; i++) {
@@ -676,24 +671,23 @@ function cellsToState(cells: Map<string, unknown>): AppState {
 }
 
 export async function importFacilityWorkbook(file: File): Promise<FacilityImport> {
+  assertFileSize(file.size)
   return importFacilityWorkbookBuffer(await file.arrayBuffer())
 }
 
 /** Import from raw bytes (no File/DOM). Exposed for tests. Reads the main sheet
  * as the current inputs and any scenario sheets (marked with __scenario__). */
 export async function importFacilityWorkbookBuffer(buf: ArrayBuffer): Promise<FacilityImport> {
-  const ExcelJS = (await import('exceljs')).default
-  const wb = new ExcelJS.Workbook()
-  await wb.xlsx.load(buf)
+  const wb = await loadWorkbookSafely(buf)
 
   let main: AppState | null = null
   const scenarios: FacilityScenarioIO[] = []
   for (const ws of wb.worksheets) {
-    const cells = readCells(ws)
+    const cells = readKeyedCells(ws)
     if (!isRecognised(cells)) continue
     const st = cellsToState(cells)
     const scName = cells.has('__scenario__')
-      ? String((cells.get('__scenario__') as { text?: string })?.text ?? cells.get('__scenario__') ?? '').trim()
+      ? shortText(String((cells.get('__scenario__') as { text?: string })?.text ?? cells.get('__scenario__') ?? ''))
       : ''
     if (scName) scenarios.push({ name: scName, state: st })
     else if (!main) main = st

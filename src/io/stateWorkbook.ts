@@ -8,12 +8,15 @@
 // ESTIMATE mode the per-facility figures come from the k-NN model, so the head
 // amounts are seeded values — but the group sub-totals, contingency and grand
 // total are still live formulas. Import reads only the keyed input rows.
-import type { Workbook, Worksheet } from 'exceljs'
+import type { Workbook } from 'exceljs'
+import { DISTRICTS, STATES, TRANCHES } from '../demand-engine'
+import { IMPORT_LIMITS, assertFileSize, finiteNumber, hasOwn, loadWorkbookSafely, readKeyedCells, shortText } from './importGuards'
 import {
   BAND_KEYS,
   bandLabel,
   computeStateCost,
   initialStateInputs,
+  predictBand,
 } from '../state-engine'
 import type { BandKey, CostGroup, DirectInputs, StateInputs, StateRates, StateResult } from '../state-engine'
 
@@ -375,14 +378,8 @@ export async function exportStateWorkbook(inputs: StateInputs, demand?: DemandMe
 // Import
 // ---------------------------------------------------------------------------
 
-function numFromCell(cell: unknown, scale = 1): number {
-  if (cell === null || cell === undefined || cell === '') return 0
-  const raw = typeof cell === 'object' && cell !== null && 'result' in cell ? (cell as { result: unknown }).result : cell
-  const v = typeof raw === 'number' ? raw : Number(String(raw).replace(/[₹,\s%]/g, ''))
-  return Number.isFinite(v) ? v / scale : 0
-}
-
 export async function importStateWorkbook(file: File): Promise<StateImport> {
+  assertFileSize(file.size)
   return importStateWorkbookBuffer(await file.arrayBuffer())
 }
 
@@ -394,59 +391,101 @@ function strFromCell(cell: unknown): string {
   return String(cell)
 }
 
-function readCells(ws: Worksheet): Map<string, unknown> {
-  const cells = new Map<string, unknown>()
-  ws.eachRow((row) => {
-    const key = row.getCell(1).value
-    if (typeof key !== 'string' || !key) return
-    cells.set(key, row.getCell(3).value)
-  })
-  return cells
-}
-
 function isRecognised(cells: Map<string, unknown>): boolean {
   return [...cells.keys()].some((k) => k === 'mode' || k.startsWith('rates.') || k.startsWith('direct.') || k.startsWith('counts.') || k.startsWith('beds.'))
+}
+
+const isBand = (k: string): k is BandKey => (BAND_KEYS as string[]).includes(k)
+const count = (v: number) => Math.max(0, Math.round(v))
+
+/** Per-band fields a user can override: the numeric ones, minus diagnostics. */
+const OVERRIDE_FIELDS = new Set(
+  Object.entries(predictBand('<10', 5, 'All states'))
+    .filter(([k, v]) => typeof v === 'number' && !['n', 'confidence', 'neighbors'].includes(k))
+    .map(([k]) => k),
+)
+const DIRECT_FIELDS = new Set(DIRECT_SCALARS.map((d) => d.key))
+const RATE_FIELDS = new Map(RATE_SCALARS.map((d) => [d.key, d.scale ?? 1]))
+/** PSA capacities are user-defined, so their key is "a plain whole LPM number". */
+const CAPACITY_RE = /^[1-9]\d{0,5}$/
+
+/** Every breakdown key the demand tree can produce (see computeDistrictDemand). */
+function demandOverrideKeys(): Set<string> {
+  const keys = new Set<string>()
+  for (const districts of Object.values(DISTRICTS)) {
+    for (const [d, dd] of Object.entries(districts)) {
+      keys.add(d).add(`${d}:sampled`)
+      for (const t of TRANCHES) keys.add(`${d}:${t.label}`)
+      for (const f of dd.facilities ?? []) keys.add(`${d}:${f.tr}:${f.name}`)
+    }
+  }
+  return keys
+}
+
+function parseDemandOverrides(text: string): Record<string, number> {
+  const out: Record<string, number> = {}
+  let parsed: unknown
+  try {
+    parsed = JSON.parse(text || '{}')
+  } catch {
+    return out // ignore malformed overrides
+  }
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return out
+  const known = demandOverrideKeys()
+  for (const [k, v] of Object.entries(parsed)) {
+    if (known.has(k) && typeof v === 'number' && Number.isFinite(v)) out[k] = v
+  }
+  return out
+}
+
+/** Set one `rates.*` / `direct.*` / band field. Unknown keys are ignored. */
+function applyCell(s: StateInputs, key: string, v: number): void {
+  const dot = key.indexOf('.')
+  const group = key.slice(0, dot)
+  const rest = key.slice(dot + 1)
+  const [a, b, c, ...extra] = rest.split('.')
+  if (extra.length) return
+
+  if (group === 'counts' && isBand(rest)) s.counts[rest] = count(v)
+  else if (group === 'beds' && isBand(rest)) s.beds[rest] = v
+  else if (group === 'overrides' && isBand(a) && c === undefined && OVERRIDE_FIELDS.has(b)) {
+    ;(s.overrides[a] as Record<string, number>)[b] = v
+  } else if (group === 'rates') {
+    if (b === undefined) {
+      const scale = RATE_FIELDS.get(a)
+      if (scale !== undefined) (s.rates as unknown as Record<string, number>)[a] = v / scale
+    } else if (c !== undefined) return
+    else if (a === 'psaPowerByCapacity' || a === 'psaAssetByCapacity') setCapacity(s.rates[a], b, v)
+    else if ((a === 'lmoAssetByKl' || a === 'iec') && hasOwn(s.rates[a], b)) (s.rates[a] as Record<string, number>)[b] = v
+  } else if (group === 'direct') {
+    if (b === undefined) {
+      if (DIRECT_FIELDS.has(a)) (s.direct as unknown as Record<string, number>)[a] = v
+    } else if (a === 'psaByCapacity') {
+      if (c !== 'total' && c !== 'functional' && c !== 'hrs') return
+      if (!hasOwn(s.direct.psaByCapacity, b)) setCapacity(s.direct.psaByCapacity, b, { total: 0, functional: 0, hrs: 0 })
+      s.direct.psaByCapacity[b] = { ...s.direct.psaByCapacity[b], [c]: v }
+    } else if (c !== undefined) return
+    else if (a === 'lmoTanksByKl' && hasOwn(s.direct.lmoTanksByKl, b)) s.direct.lmoTanksByKl[b] = count(v)
+    else if (a === 'facilitiesByTier' && hasOwn(s.direct.facilitiesByTier, b)) {
+      s.direct.facilitiesByTier[b as 'small' | 'mid' | 'large'] = count(v)
+    }
+  }
+}
+
+function setCapacity<T>(map: Record<string, T>, cap: string, v: T): void {
+  if (!CAPACITY_RE.test(cap)) throw new Error('This workbook has a PSA capacity that is not a whole number of LPM.')
+  if (!hasOwn(map, cap) && Object.keys(map).length >= IMPORT_LIMITS.customCapacities) {
+    throw new Error(`This workbook has too many PSA capacities (limit ${IMPORT_LIMITS.customCapacities}).`)
+  }
+  map[cap] = v
 }
 
 /** Parse one sheet's keyed cells into the cost inputs + Step-1 demand + overrides. */
 function parseStateCells(cells: Map<string, unknown>): { inputs: StateInputs; demand: DemandMeta | null; demandOverrides: Record<string, number> } {
   const s = initialStateInputs()
-  const rateScale = new Map(RATE_SCALARS.map((d) => [d.key, d.scale ?? 1]))
-
   for (const [key, cell] of cells) {
-    if (key.startsWith('rates.')) {
-      const rest = key.slice(6)
-      const rmap = s.rates as unknown as Record<string, unknown>
-      if (rest.includes('.')) {
-        const [mapKey, sub] = rest.split('.')
-        const m = rmap[mapKey] as Record<string, number>
-        if (m) m[sub] = numFromCell(cell)
-      } else {
-        rmap[rest] = numFromCell(cell, rateScale.get(rest) ?? 1)
-      }
-    } else if (key.startsWith('counts.')) {
-      s.counts[key.slice(7) as BandKey] = Math.max(0, Math.round(numFromCell(cell)))
-    } else if (key.startsWith('beds.')) {
-      s.beds[key.slice(5) as BandKey] = numFromCell(cell)
-    } else if (key.startsWith('overrides.')) {
-      const [, b, field] = key.split('.')
-      ;(s.overrides[b as BandKey] as Record<string, number>)[field] = numFromCell(cell)
-    } else if (key.startsWith('direct.')) {
-      const rest = key.slice(7)
-      const dobj = s.direct as unknown as Record<string, unknown>
-      if (rest.startsWith('psaByCapacity.')) {
-        const [, cap, prop] = rest.split('.')
-        const map = s.direct.psaByCapacity
-        if (!map[cap]) map[cap] = { total: 0, functional: 0, hrs: 0 }
-        ;(map[cap] as unknown as Record<string, number>)[prop] = numFromCell(cell)
-      } else if (rest.startsWith('lmoTanksByKl.')) {
-        s.direct.lmoTanksByKl[rest.split('.')[1]] = Math.max(0, Math.round(numFromCell(cell)))
-      } else if (rest.startsWith('facilitiesByTier.')) {
-        s.direct.facilitiesByTier[rest.split('.')[1] as 'small' | 'mid' | 'large'] = Math.max(0, Math.round(numFromCell(cell)))
-      } else {
-        dobj[rest] = numFromCell(cell)
-      }
-    }
+    const v = finiteNumber(cell)
+    if (v !== null) applyCell(s, key, v) // unreadable numbers keep the default
   }
 
   if (cells.has('mode')) {
@@ -460,17 +499,14 @@ function parseStateCells(cells: Map<string, unknown>): { inputs: StateInputs; de
   let demand: DemandMeta | null = null
   let demandOverrides: Record<string, number> = {}
   if (cells.has('demand.state')) {
+    const state = strFromCell(cells.get('demand.state')).trim()
     const district = strFromCell(cells.get('demand.district')).trim()
     const scenario = strFromCell(cells.get('demand.scenario')).trim().toLowerCase()
-    demand = {
-      state: strFromCell(cells.get('demand.state')).trim(),
-      district: district || null,
-      scenario: scenario === 'pandemic' ? 'pandemic' : 'normal',
+    // Only a state / district the demand model knows; otherwise no selection.
+    if (STATES.includes(state) && (!district || hasOwn(DISTRICTS[state], district))) {
+      demand = { state, district: district || null, scenario: scenario === 'pandemic' ? 'pandemic' : 'normal' }
+      demandOverrides = parseDemandOverrides(strFromCell(cells.get('demand.overrides')))
     }
-    try {
-      const parsed = JSON.parse(strFromCell(cells.get('demand.overrides')) || '{}') as Record<string, number>
-      if (parsed && typeof parsed === 'object') demandOverrides = parsed
-    } catch { /* ignore malformed overrides */ }
   }
 
   return { inputs: s, demand, demandOverrides }
@@ -479,17 +515,15 @@ function parseStateCells(cells: Map<string, unknown>): { inputs: StateInputs; de
 const DEFAULT_DEMAND_META: DemandMeta = { state: '', district: null, scenario: 'normal' }
 
 export async function importStateWorkbookBuffer(buf: ArrayBuffer): Promise<StateImport> {
-  const ExcelJS = (await import('exceljs')).default
-  const wb = new ExcelJS.Workbook()
-  await wb.xlsx.load(buf)
+  const wb = await loadWorkbookSafely(buf)
 
   let main: { inputs: StateInputs; demand: DemandMeta | null; demandOverrides: Record<string, number> } | null = null
   const scenarios: StateScenarioIO[] = []
   for (const ws of wb.worksheets) {
-    const cells = readCells(ws)
+    const cells = readKeyedCells(ws)
     if (!isRecognised(cells)) continue
     const parsed = parseStateCells(cells)
-    const scName = cells.has('__scenario__') ? strFromCell(cells.get('__scenario__')).trim() : ''
+    const scName = cells.has('__scenario__') ? shortText(strFromCell(cells.get('__scenario__'))) : ''
     if (scName) {
       scenarios.push({ name: scName, inputs: parsed.inputs, demand: parsed.demand ?? DEFAULT_DEMAND_META, demandOverrides: parsed.demandOverrides })
     } else if (!main) {
