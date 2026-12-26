@@ -10,8 +10,9 @@ applies state unit rates and computes the annual cost.
 The raw survey did NOT record facility type (90/92 blank), but it has oxygen-bed
 counts, which are a clean size proxy — so bed band is the archetype key.
 
-Output: src/data/state-profiles.json  (aggregate medians only — no facility
-names/districts; safe to ship). Rates block mirrors the workbook Assumptions /
+Output: src/data/state-profiles.json  (band medians plus one infrastructure row
+per facility: state, bed counts and equipment, no names or districts). Pay is
+written ONLY as a pooled, rounded median: see scripts/privacy.py. Rates block mirrors the workbook Assumptions /
 Form B defaults; norm-based fields (oximeters, clinical staff, boosters) are not
 in the survey and carry documented default norms the user can override.
 
@@ -20,6 +21,8 @@ Run:  python scripts/build_state_profiles.py
 import io, json, os, statistics as st, warnings
 warnings.filterwarnings("ignore")
 import openpyxl
+
+from privacy import pooled_pay
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -269,7 +272,7 @@ def main():
     }
 
     # --- Per-facility infrastructure vectors (anonymized: state + beds + infra,
-    # no names/districts) for the runtime k-nearest-neighbours model -----------
+    # no names/districts, no pay) for the runtime k-nearest-neighbours model -----------
     vectors = []
     for d in fac.values():
         caps = [c for c in d["_caps"]]
@@ -279,9 +282,6 @@ def main():
         pb = d["priceB"]
         price_d = round(pd) if pd and 20 <= pd <= 1500 and pd not in (888, 999) else 0
         price_b = round(pb) if pb and 20 <= pb <= 1500 and pb not in (888, 999) else 0
-        sal_per = 0
-        if d["sal"] and techN and 5000 <= d["sal"] / techN <= 100000:
-            sal_per = round(d["sal"] / techN)
         vectors.append({
             "state": d["state"],
             "oxBeds": round(d["oxBeds"], 1),
@@ -303,11 +303,10 @@ def main():
             "techs": techN,
             "priceD": price_d,
             "priceB": price_b,
-            "salaryPerTech": sal_per,
         })
 
     # --- Per-state rate profiles (only the rates the SURVEY actually observed:
-    # cylinder refill prices and per-technician salary). Others stay national. --
+    # cylinder refill prices and pooled technician pay). Others stay national. ---
     def price_list(state, key):
         return [d[key] for d in fac.values() if (state is None or d["state"] == state)
                 and d[key] not in (None, 0, 888, 999) and 20 <= (d[key] or 0) <= 1500]
@@ -324,17 +323,22 @@ def main():
         return out
 
     states = sorted({d["state"] for d in fac.values() if d["state"] and d["state"] != "—"})
+    national_pay = salary_list(None)
     state_rates = {}
     for state in states + [None]:
         cd = price_list(state, "priceD")
         cb = price_list(state, "priceB")
-        sl = salary_list(state)
+        pay, pay_basis = pooled_pay(national_pay if state is None else salary_list(state), national_pay)
+        if state is None and pay is not None:
+            pay_basis = "national"
         key = state or "All states"
         state_rates[key] = {
             "n": sum(1 for d in fac.values() if state is None or d["state"] == state),
             "cylRefillD": round(st.median(cd)) if cd else None,
             "cylRefillB": round(st.median(cb)) if cb else None,
-            "salaryContractTech": round(st.median(sl)) if sl else None,
+            "salaryContractTech": pay,
+            # "state" = the state's own pool; "national" = all states pooled.
+            "salaryBasis": pay_basis,
         }
 
     state_meta = {

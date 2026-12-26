@@ -19,7 +19,6 @@
    "id": "F01",
    "state": "Madhya Pradesh",
    "facilityType": "DH",
-   "oxBeds": 124.0,
    "bedBand": "60+",
    "sources": {
     "psa": true,
@@ -43,15 +42,13 @@
    "metrics": {
     "psaPowerPerLpm": 0.44,
     "cylRefillD": 450.0,
-    "cylRefillB": 250.0,
-    "hrSalary": null
+    "cylRefillB": 250.0
    }
   },
   {
    "id": "F02",
    "state": "Madhya Pradesh",
    "facilityType": "DH",
-   "oxBeds": 142.0,
    "bedBand": "60+",
    "sources": {
     "psa": true,
@@ -75,15 +72,13 @@
    "metrics": {
     "psaPowerPerLpm": 0.04,
     "cylRefillD": 0.0,
-    "cylRefillB": 0.0,
-    "hrSalary": null
+    "cylRefillB": 0.0
    }
   },
   {
    "id": "F03",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": 30.0,
    "bedBand": "30–59",
    "sources": {
     "psa": true,
@@ -107,15 +102,13 @@
    "metrics": {
     "psaPowerPerLpm": 0.122,
     "cylRefillD": 700.0,
-    "cylRefillB": 350.0,
-    "hrSalary": null
+    "cylRefillB": 350.0
    }
   },
   {
    "id": "F04",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": 274.0,
    "bedBand": "60+",
    "sources": {
     "psa": true,
@@ -139,15 +132,13 @@
    "metrics": {
     "psaPowerPerLpm": 0.154,
     "cylRefillD": 660.0,
-    "cylRefillB": 450.0,
-    "hrSalary": null
+    "cylRefillB": 450.0
    }
   },
   {
    "id": "F05",
    "state": "Chhattisgarh",
    "facilityType": "Facility",
-   "oxBeds": 30.0,
    "bedBand": "30–59",
    "sources": {
     "psa": false,
@@ -171,15 +162,13 @@
    "metrics": {
     "psaPowerPerLpm": null,
     "cylRefillD": 290.0,
-    "cylRefillB": 141.0,
-    "hrSalary": null
+    "cylRefillB": 141.0
    }
   },
   {
    "id": "F06",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": 220.0,
    "bedBand": "60+",
    "sources": {
     "psa": true,
@@ -203,15 +192,13 @@
    "metrics": {
     "psaPowerPerLpm": 0.1976,
     "cylRefillD": 400.0,
-    "cylRefillB": 190.0,
-    "hrSalary": null
+    "cylRefillB": 190.0
    }
   },
   {
    "id": "F07",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": 60.0,
    "bedBand": "60+",
    "sources": {
     "psa": true,
@@ -235,15 +222,13 @@
    "metrics": {
     "psaPowerPerLpm": 0.0896,
     "cylRefillD": 350.0,
-    "cylRefillB": 150.0,
-    "hrSalary": null
+    "cylRefillB": 150.0
    }
   },
   {
    "id": "F08",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": 267.0,
    "bedBand": "60+",
    "sources": {
     "psa": true,
@@ -267,15 +252,13 @@
    "metrics": {
     "psaPowerPerLpm": 0.015,
     "cylRefillD": 229.0,
-    "cylRefillB": 114.0,
-    "hrSalary": null
+    "cylRefillB": 114.0
    }
   },
   {
    "id": "F09",
    "state": "Chhattisgarh",
    "facilityType": "Facility",
-   "oxBeds": -888.0,
    "bedBand": null,
    "sources": {
     "psa": true,
@@ -299,15 +282,13 @@
    "metrics": {
     "psaPowerPerLpm": -0.925,
     "cylRefillD": -888.0,
-    "cylRefillB": -888.0,
-    "hrSalary": null
+    "cylRefillB": -888.0
    }
   },
   {
    "id": "F10",
    "state": "Punjab",
    "facilityType": "Facility",
-   "oxBeds": 200.0,
    "bedBand": "60+",
    "sources": {
     "psa": true,
@@ -331,15 +312,13 @@
    "metrics": {
     "psaPowerPerLpm": 0.925,
     "cylRefillD": 250.0,
-    "cylRefillB": 0.0,
-    "hrSalary": null
+    "cylRefillB": 0.0
    }
   },
   {
    "id": "F11",
    "state": "Punjab",
    "facilityType": "Facility",
-   "oxBeds": 6.0,
    "bedBand": "<10",
    "sources": {
     "psa": true,
@@ -363,15 +342,13 @@
    "metrics": {
     "psaPowerPerLpm": -3.552,
     "cylRefillD": 500.0,
-    "cylRefillB": 2500.0,
-    "hrSalary": null
+    "cylRefillB": 2500.0
    }
   },
   {
    "id": "F12",
    "state": "Punjab",
    "facilityType": "Facility",
-   "oxBeds": 78.0,
    "bedBand": "60+",
    "sources": {
     "psa": true,
@@ -395,15 +372,13 @@
    "metrics": {
     "psaPowerPerLpm": 0.0808,
     "cylRefillD": 300.0,
-    "cylRefillB": 150.0,
-    "hrSalary": null
+    "cylRefillB": 150.0
    }
   },
   {
    "id": "F13",
    "state": "Punjab",
    "facilityType": "Facility",
-   "oxBeds": 30.0,
    "bedBand": "30–59",
    "sources": {
     "psa": false,
@@ -427,15 +402,13 @@
    "metrics": {
     "psaPowerPerLpm": null,
     "cylRefillD": 0.0,
-    "cylRefillB": 94.5,
-    "hrSalary": null
+    "cylRefillB": 94.5
    }
   },
   {
    "id": "F14",
    "state": "Chhattisgarh",
    "facilityType": "Facility",
-   "oxBeds": 40.0,
    "bedBand": "30–59",
    "sources": {
     "psa": true,
@@ -459,15 +432,13 @@
    "metrics": {
     "psaPowerPerLpm": -0.444,
     "cylRefillD": 0.0,
-    "cylRefillB": 134.0,
-    "hrSalary": null
+    "cylRefillB": 134.0
    }
   },
   {
    "id": "F15",
    "state": "Punjab",
    "facilityType": "Facility",
-   "oxBeds": 16.0,
    "bedBand": "10–29",
    "sources": {
     "psa": true,
@@ -491,15 +462,13 @@
    "metrics": {
     "psaPowerPerLpm": -0.925,
     "cylRefillD": 520.0,
-    "cylRefillB": 180.0,
-    "hrSalary": null
+    "cylRefillB": 180.0
    }
   },
   {
    "id": "F16",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": 75.0,
    "bedBand": "60+",
    "sources": {
     "psa": false,
@@ -523,15 +492,13 @@
    "metrics": {
     "psaPowerPerLpm": null,
     "cylRefillD": -888.0,
-    "cylRefillB": 300.0,
-    "hrSalary": null
+    "cylRefillB": 300.0
    }
   },
   {
    "id": "F17",
    "state": "Punjab",
    "facilityType": "Facility",
-   "oxBeds": 50.0,
    "bedBand": "30–59",
    "sources": {
     "psa": true,
@@ -555,15 +522,13 @@
    "metrics": {
     "psaPowerPerLpm": 0.115,
     "cylRefillD": 392.0,
-    "cylRefillB": 252.0,
-    "hrSalary": null
+    "cylRefillB": 252.0
    }
   },
   {
    "id": "F18",
    "state": "Chhattisgarh",
    "facilityType": "Facility",
-   "oxBeds": 20.0,
    "bedBand": "10–29",
    "sources": {
     "psa": false,
@@ -587,15 +552,13 @@
    "metrics": {
     "psaPowerPerLpm": null,
     "cylRefillD": 0.0,
-    "cylRefillB": 120.0,
-    "hrSalary": null
+    "cylRefillB": 120.0
    }
   },
   {
    "id": "F19",
    "state": "Punjab",
    "facilityType": "Facility",
-   "oxBeds": 50.0,
    "bedBand": "30–59",
    "sources": {
     "psa": false,
@@ -619,15 +582,13 @@
    "metrics": {
     "psaPowerPerLpm": null,
     "cylRefillD": 315.0,
-    "cylRefillB": 157.5,
-    "hrSalary": null
+    "cylRefillB": 157.5
    }
   },
   {
    "id": "F20",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": null,
    "bedBand": null,
    "sources": {
     "psa": false,
@@ -651,15 +612,13 @@
    "metrics": {
     "psaPowerPerLpm": null,
     "cylRefillD": 315.0,
-    "cylRefillB": 94.5,
-    "hrSalary": null
+    "cylRefillB": 94.5
    }
   },
   {
    "id": "F21",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": 13.0,
    "bedBand": "10–29",
    "sources": {
     "psa": true,
@@ -683,15 +642,13 @@
    "metrics": {
     "psaPowerPerLpm": 0.1524,
     "cylRefillD": 500.0,
-    "cylRefillB": 165.0,
-    "hrSalary": null
+    "cylRefillB": 165.0
    }
   },
   {
    "id": "F22",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": 180.0,
    "bedBand": "60+",
    "sources": {
     "psa": true,
@@ -715,15 +672,13 @@
    "metrics": {
     "psaPowerPerLpm": 0.1526,
     "cylRefillD": 0.0,
-    "cylRefillB": 0.0,
-    "hrSalary": null
+    "cylRefillB": 0.0
    }
   },
   {
    "id": "F23",
    "state": "Chhattisgarh",
    "facilityType": "Facility",
-   "oxBeds": -888.0,
    "bedBand": null,
    "sources": {
     "psa": false,
@@ -747,15 +702,13 @@
    "metrics": {
     "psaPowerPerLpm": null,
     "cylRefillD": 280.0,
-    "cylRefillB": 168.0,
-    "hrSalary": null
+    "cylRefillB": 168.0
    }
   },
   {
    "id": "F24",
    "state": "Punjab",
    "facilityType": "Facility",
-   "oxBeds": 30.0,
    "bedBand": "30–59",
    "sources": {
     "psa": true,
@@ -779,15 +732,13 @@
    "metrics": {
     "psaPowerPerLpm": 0.0677,
     "cylRefillD": 324.0,
-    "cylRefillB": 100.0,
-    "hrSalary": null
+    "cylRefillB": 100.0
    }
   },
   {
    "id": "F25",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": 24.0,
    "bedBand": "10–29",
    "sources": {
     "psa": false,
@@ -811,15 +762,13 @@
    "metrics": {
     "psaPowerPerLpm": null,
     "cylRefillD": 150.0,
-    "cylRefillB": 350.0,
-    "hrSalary": null
+    "cylRefillB": 350.0
    }
   },
   {
    "id": "F26",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": 10.0,
    "bedBand": "10–29",
    "sources": {
     "psa": false,
@@ -843,15 +792,13 @@
    "metrics": {
     "psaPowerPerLpm": null,
     "cylRefillD": null,
-    "cylRefillB": 105.0,
-    "hrSalary": null
+    "cylRefillB": 105.0
    }
   },
   {
    "id": "F27",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": 9.0,
    "bedBand": "<10",
    "sources": {
     "psa": false,
@@ -875,15 +822,13 @@
    "metrics": {
     "psaPowerPerLpm": null,
     "cylRefillD": null,
-    "cylRefillB": 160.0,
-    "hrSalary": null
+    "cylRefillB": 160.0
    }
   },
   {
    "id": "F28",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": 10.0,
    "bedBand": "10–29",
    "sources": {
     "psa": false,
@@ -907,15 +852,13 @@
    "metrics": {
     "psaPowerPerLpm": null,
     "cylRefillD": 183.0,
-    "cylRefillB": 63.0,
-    "hrSalary": null
+    "cylRefillB": 63.0
    }
   },
   {
    "id": "F29",
    "state": "Punjab",
    "facilityType": "Facility",
-   "oxBeds": 5.0,
    "bedBand": "<10",
    "sources": {
     "psa": false,
@@ -939,15 +882,13 @@
    "metrics": {
     "psaPowerPerLpm": null,
     "cylRefillD": 262.5,
-    "cylRefillB": 157.5,
-    "hrSalary": null
+    "cylRefillB": 157.5
    }
   },
   {
    "id": "F30",
    "state": "Punjab",
    "facilityType": "Facility",
-   "oxBeds": 50.0,
    "bedBand": "30–59",
    "sources": {
     "psa": true,
@@ -971,15 +912,13 @@
    "metrics": {
     "psaPowerPerLpm": 0.092,
     "cylRefillD": 250.0,
-    "cylRefillB": 150.0,
-    "hrSalary": null
+    "cylRefillB": 150.0
    }
   },
   {
    "id": "F31",
    "state": "Punjab",
    "facilityType": "Facility",
-   "oxBeds": 50.0,
    "bedBand": "30–59",
    "sources": {
     "psa": false,
@@ -1003,15 +942,13 @@
    "metrics": {
     "psaPowerPerLpm": null,
     "cylRefillD": 377.6,
-    "cylRefillB": 212.4,
-    "hrSalary": null
+    "cylRefillB": 212.4
    }
   },
   {
    "id": "F32",
    "state": "Punjab",
    "facilityType": "Facility",
-   "oxBeds": 100.0,
    "bedBand": "60+",
    "sources": {
     "psa": true,
@@ -1035,15 +972,13 @@
    "metrics": {
     "psaPowerPerLpm": 0.0722,
     "cylRefillD": 283.5,
-    "cylRefillB": 0.0,
-    "hrSalary": null
+    "cylRefillB": 0.0
    }
   },
   {
    "id": "F33",
    "state": "Chhattisgarh",
    "facilityType": "Facility",
-   "oxBeds": -888.0,
    "bedBand": null,
    "sources": {
     "psa": false,
@@ -1067,15 +1002,13 @@
    "metrics": {
     "psaPowerPerLpm": null,
     "cylRefillD": 290.0,
-    "cylRefillB": 186.0,
-    "hrSalary": null
+    "cylRefillB": 186.0
    }
   },
   {
    "id": "F34",
    "state": "Chhattisgarh",
    "facilityType": "Facility",
-   "oxBeds": 10.0,
    "bedBand": "10–29",
    "sources": {
     "psa": false,
@@ -1099,15 +1032,13 @@
    "metrics": {
     "psaPowerPerLpm": null,
     "cylRefillD": 0.0,
-    "cylRefillB": 200.0,
-    "hrSalary": null
+    "cylRefillB": 200.0
    }
   },
   {
    "id": "F35",
    "state": "Punjab",
    "facilityType": "Facility",
-   "oxBeds": 50.0,
    "bedBand": "30–59",
    "sources": {
     "psa": false,
@@ -1131,15 +1062,13 @@
    "metrics": {
     "psaPowerPerLpm": null,
     "cylRefillD": 346.5,
-    "cylRefillB": 231.0,
-    "hrSalary": null
+    "cylRefillB": 231.0
    }
   },
   {
    "id": "F36",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": null,
    "bedBand": null,
    "sources": {
     "psa": false,
@@ -1163,15 +1092,13 @@
    "metrics": {
     "psaPowerPerLpm": null,
     "cylRefillD": 0.0,
-    "cylRefillB": 0.0,
-    "hrSalary": null
+    "cylRefillB": 0.0
    }
   },
   {
    "id": "F37",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": 5.0,
    "bedBand": "<10",
    "sources": {
     "psa": false,
@@ -1195,15 +1122,13 @@
    "metrics": {
     "psaPowerPerLpm": null,
     "cylRefillD": 390.0,
-    "cylRefillB": 238.0,
-    "hrSalary": null
+    "cylRefillB": 238.0
    }
   },
   {
    "id": "F38",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": 20.0,
    "bedBand": "10–29",
    "sources": {
     "psa": false,
@@ -1227,15 +1152,13 @@
    "metrics": {
     "psaPowerPerLpm": null,
     "cylRefillD": 0.0,
-    "cylRefillB": 0.0,
-    "hrSalary": null
+    "cylRefillB": 0.0
    }
   },
   {
    "id": "F39",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": 110.0,
    "bedBand": "60+",
    "sources": {
     "psa": true,
@@ -1259,15 +1182,13 @@
    "metrics": {
     "psaPowerPerLpm": 0.075,
     "cylRefillD": 245.0,
-    "cylRefillB": 132.0,
-    "hrSalary": null
+    "cylRefillB": 132.0
    }
   },
   {
    "id": "F40",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": 8.0,
    "bedBand": "<10",
    "sources": {
     "psa": false,
@@ -1291,15 +1212,13 @@
    "metrics": {
     "psaPowerPerLpm": null,
     "cylRefillD": -888.0,
-    "cylRefillB": -888.0,
-    "hrSalary": null
+    "cylRefillB": -888.0
    }
   },
   {
    "id": "F41",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": 5.0,
    "bedBand": "<10",
    "sources": {
     "psa": false,
@@ -1323,15 +1242,13 @@
    "metrics": {
     "psaPowerPerLpm": null,
     "cylRefillD": -888.0,
-    "cylRefillB": -888.0,
-    "hrSalary": null
+    "cylRefillB": -888.0
    }
   },
   {
    "id": "F42",
    "state": "Punjab",
    "facilityType": "Facility",
-   "oxBeds": 120.0,
    "bedBand": "60+",
    "sources": {
     "psa": true,
@@ -1355,15 +1272,13 @@
    "metrics": {
     "psaPowerPerLpm": 0.094,
     "cylRefillD": 315.0,
-    "cylRefillB": 76.65,
-    "hrSalary": null
+    "cylRefillB": 76.65
    }
   },
   {
    "id": "F43",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": 50.0,
    "bedBand": "30–59",
    "sources": {
     "psa": true,
@@ -1387,15 +1302,13 @@
    "metrics": {
     "psaPowerPerLpm": 0.1653,
     "cylRefillD": null,
-    "cylRefillB": null,
-    "hrSalary": null
+    "cylRefillB": null
    }
   },
   {
    "id": "F44",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": 275.0,
    "bedBand": "60+",
    "sources": {
     "psa": true,
@@ -1419,15 +1332,13 @@
    "metrics": {
     "psaPowerPerLpm": 0.117,
     "cylRefillD": 450.0,
-    "cylRefillB": 350.0,
-    "hrSalary": null
+    "cylRefillB": 350.0
    }
   },
   {
    "id": "F45",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": 10.0,
    "bedBand": "10–29",
    "sources": {
     "psa": false,
@@ -1451,15 +1362,13 @@
    "metrics": {
     "psaPowerPerLpm": null,
     "cylRefillD": 450.0,
-    "cylRefillB": 350.0,
-    "hrSalary": null
+    "cylRefillB": 350.0
    }
   },
   {
    "id": "F46",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": 245.0,
    "bedBand": "60+",
    "sources": {
     "psa": true,
@@ -1483,15 +1392,13 @@
    "metrics": {
     "psaPowerPerLpm": 0.1173,
     "cylRefillD": 364.0,
-    "cylRefillB": 214.0,
-    "hrSalary": null
+    "cylRefillB": 214.0
    }
   },
   {
    "id": "F47",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": 14.0,
    "bedBand": "10–29",
    "sources": {
     "psa": true,
@@ -1515,15 +1422,13 @@
    "metrics": {
     "psaPowerPerLpm": 0.1567,
     "cylRefillD": -888.0,
-    "cylRefillB": -888.0,
-    "hrSalary": null
+    "cylRefillB": -888.0
    }
   },
   {
    "id": "F48",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": null,
    "bedBand": null,
    "sources": {
     "psa": false,
@@ -1547,15 +1452,13 @@
    "metrics": {
     "psaPowerPerLpm": null,
     "cylRefillD": 0.0,
-    "cylRefillB": 0.0,
-    "hrSalary": null
+    "cylRefillB": 0.0
    }
   },
   {
    "id": "F49",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": 30.0,
    "bedBand": "30–59",
    "sources": {
     "psa": true,
@@ -1579,15 +1482,13 @@
    "metrics": {
     "psaPowerPerLpm": -2.6026,
     "cylRefillD": 0.0,
-    "cylRefillB": 0.0,
-    "hrSalary": null
+    "cylRefillB": 0.0
    }
   },
   {
    "id": "F50",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": 182.0,
    "bedBand": "60+",
    "sources": {
     "psa": true,
@@ -1611,15 +1512,13 @@
    "metrics": {
     "psaPowerPerLpm": 0.0781,
     "cylRefillD": 297.0,
-    "cylRefillB": 94.0,
-    "hrSalary": null
+    "cylRefillB": 94.0
    }
   },
   {
    "id": "F51",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": 100.0,
    "bedBand": "60+",
    "sources": {
     "psa": true,
@@ -1643,15 +1542,13 @@
    "metrics": {
     "psaPowerPerLpm": 0.0784,
     "cylRefillD": null,
-    "cylRefillB": null,
-    "hrSalary": null
+    "cylRefillB": null
    }
   },
   {
    "id": "F52",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": 8.0,
    "bedBand": "<10",
    "sources": {
     "psa": false,
@@ -1675,15 +1572,13 @@
    "metrics": {
     "psaPowerPerLpm": null,
     "cylRefillD": 0.0,
-    "cylRefillB": 180.0,
-    "hrSalary": null
+    "cylRefillB": 180.0
    }
   },
   {
    "id": "F53",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": 10.0,
    "bedBand": "10–29",
    "sources": {
     "psa": false,
@@ -1707,15 +1602,13 @@
    "metrics": {
     "psaPowerPerLpm": null,
     "cylRefillD": -888.0,
-    "cylRefillB": 195.0,
-    "hrSalary": null
+    "cylRefillB": 195.0
    }
   },
   {
    "id": "F54",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": 10.0,
    "bedBand": "10–29",
    "sources": {
     "psa": true,
@@ -1739,15 +1632,13 @@
    "metrics": {
     "psaPowerPerLpm": -4.44,
     "cylRefillD": 0.0,
-    "cylRefillB": 0.0,
-    "hrSalary": null
+    "cylRefillB": 0.0
    }
   },
   {
    "id": "F55",
    "state": "Punjab",
    "facilityType": "Facility",
-   "oxBeds": 42.0,
    "bedBand": "30–59",
    "sources": {
     "psa": true,
@@ -1771,15 +1662,13 @@
    "metrics": {
     "psaPowerPerLpm": 0.048,
     "cylRefillD": 315.0,
-    "cylRefillB": 0.0,
-    "hrSalary": null
+    "cylRefillB": 0.0
    }
   },
   {
    "id": "F56",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": 50.0,
    "bedBand": "30–59",
    "sources": {
     "psa": true,
@@ -1803,15 +1692,13 @@
    "metrics": {
     "psaPowerPerLpm": 2.25,
     "cylRefillD": 0.0,
-    "cylRefillB": 0.0,
-    "hrSalary": null
+    "cylRefillB": 0.0
    }
   },
   {
    "id": "F57",
    "state": "Punjab",
    "facilityType": "Facility",
-   "oxBeds": 146.0,
    "bedBand": "60+",
    "sources": {
     "psa": true,
@@ -1835,15 +1722,13 @@
    "metrics": {
     "psaPowerPerLpm": 0.462,
     "cylRefillD": 500.0,
-    "cylRefillB": 200.0,
-    "hrSalary": null
+    "cylRefillB": 200.0
    }
   },
   {
    "id": "F58",
    "state": "Punjab",
    "facilityType": "Facility",
-   "oxBeds": 12.0,
    "bedBand": "10–29",
    "sources": {
     "psa": false,
@@ -1867,15 +1752,13 @@
    "metrics": {
     "psaPowerPerLpm": null,
     "cylRefillD": 380.0,
-    "cylRefillB": 200.0,
-    "hrSalary": null
+    "cylRefillB": 200.0
    }
   },
   {
    "id": "F59",
    "state": "Punjab",
    "facilityType": "Facility",
-   "oxBeds": 100.0,
    "bedBand": "60+",
    "sources": {
     "psa": true,
@@ -1899,15 +1782,13 @@
    "metrics": {
     "psaPowerPerLpm": 0.1144,
     "cylRefillD": 395.85,
-    "cylRefillB": 194.25,
-    "hrSalary": null
+    "cylRefillB": 194.25
    }
   },
   {
    "id": "F60",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": 27.0,
    "bedBand": "10–29",
    "sources": {
     "psa": false,
@@ -1931,15 +1812,13 @@
    "metrics": {
     "psaPowerPerLpm": null,
     "cylRefillD": -888.0,
-    "cylRefillB": -888.0,
-    "hrSalary": null
+    "cylRefillB": -888.0
    }
   },
   {
    "id": "F61",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": 75.0,
    "bedBand": "60+",
    "sources": {
     "psa": true,
@@ -1963,15 +1842,13 @@
    "metrics": {
     "psaPowerPerLpm": 1.5167,
     "cylRefillD": 0.0,
-    "cylRefillB": 0.0,
-    "hrSalary": null
+    "cylRefillB": 0.0
    }
   },
   {
    "id": "F62",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": null,
    "bedBand": null,
    "sources": {
     "psa": false,
@@ -1995,15 +1872,13 @@
    "metrics": {
     "psaPowerPerLpm": null,
     "cylRefillD": 0.0,
-    "cylRefillB": 0.0,
-    "hrSalary": null
+    "cylRefillB": 0.0
    }
   },
   {
    "id": "F63",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": 10.0,
    "bedBand": "10–29",
    "sources": {
     "psa": false,
@@ -2027,15 +1902,13 @@
    "metrics": {
     "psaPowerPerLpm": null,
     "cylRefillD": 0.0,
-    "cylRefillB": 150.0,
-    "hrSalary": null
+    "cylRefillB": 150.0
    }
   },
   {
    "id": "F64",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": 26.0,
    "bedBand": "10–29",
    "sources": {
     "psa": true,
@@ -2059,15 +1932,13 @@
    "metrics": {
     "psaPowerPerLpm": -4.44,
     "cylRefillD": 620.0,
-    "cylRefillB": 150.0,
-    "hrSalary": null
+    "cylRefillB": 150.0
    }
   },
   {
    "id": "F65",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": 180.0,
    "bedBand": "60+",
    "sources": {
     "psa": true,
@@ -2091,15 +1962,13 @@
    "metrics": {
     "psaPowerPerLpm": -4.44,
     "cylRefillD": 350.0,
-    "cylRefillB": 150.0,
-    "hrSalary": null
+    "cylRefillB": 150.0
    }
   },
   {
    "id": "F66",
    "state": "Chhattisgarh",
    "facilityType": "Facility",
-   "oxBeds": 80.0,
    "bedBand": "60+",
    "sources": {
     "psa": true,
@@ -2123,15 +1992,13 @@
    "metrics": {
     "psaPowerPerLpm": -2.368,
     "cylRefillD": 209.0,
-    "cylRefillB": 122.0,
-    "hrSalary": null
+    "cylRefillB": 122.0
    }
   },
   {
    "id": "F67",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": 200.0,
    "bedBand": "60+",
    "sources": {
     "psa": true,
@@ -2155,15 +2022,13 @@
    "metrics": {
     "psaPowerPerLpm": 0.1013,
     "cylRefillD": 450.0,
-    "cylRefillB": 150.0,
-    "hrSalary": null
+    "cylRefillB": 150.0
    }
   },
   {
    "id": "F68",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": 294.0,
    "bedBand": "60+",
    "sources": {
     "psa": false,
@@ -2187,15 +2052,13 @@
    "metrics": {
     "psaPowerPerLpm": null,
     "cylRefillD": 249.0,
-    "cylRefillB": 110.0,
-    "hrSalary": null
+    "cylRefillB": 110.0
    }
   },
   {
    "id": "F69",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": 205.0,
    "bedBand": "60+",
    "sources": {
     "psa": true,
@@ -2219,15 +2082,13 @@
    "metrics": {
     "psaPowerPerLpm": -2.1566,
     "cylRefillD": 350.0,
-    "cylRefillB": 150.0,
-    "hrSalary": null
+    "cylRefillB": 150.0
    }
   },
   {
    "id": "F70",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": null,
    "bedBand": null,
    "sources": {
     "psa": false,
@@ -2251,15 +2112,13 @@
    "metrics": {
     "psaPowerPerLpm": null,
     "cylRefillD": 0.0,
-    "cylRefillB": 290.0,
-    "hrSalary": null
+    "cylRefillB": 290.0
    }
   },
   {
    "id": "F71",
    "state": "Madhya Pradesh",
    "facilityType": "Facility",
-   "oxBeds": 255.0,
    "bedBand": "60+",
    "sources": {
     "psa": true,
@@ -2283,15 +2142,13 @@
    "metrics": {
     "psaPowerPerLpm": 0.0766,
     "cylRefillD": 0.0,
-    "cylRefillB": 145.0,
-    "hrSalary": null
+    "cylRefillB": 145.0
    }
   },
   {
    "id": "F72",
    "state": "Chhattisgarh",
    "facilityType": "Facility",
-   "oxBeds": 129.0,
    "bedBand": "60+",
    "sources": {
     "psa": true,
@@ -2315,15 +2172,13 @@
    "metrics": {
     "psaPowerPerLpm": 0.3665,
     "cylRefillD": 250.0,
-    "cylRefillB": 140.64,
-    "hrSalary": null
+    "cylRefillB": 140.64
    }
   },
   {
    "id": "F73",
    "state": "Chhattisgarh",
    "facilityType": "Facility",
-   "oxBeds": 100.0,
    "bedBand": "60+",
    "sources": {
     "psa": true,
@@ -2347,15 +2202,13 @@
    "metrics": {
     "psaPowerPerLpm": -2.1725,
     "cylRefillD": 300.0,
-    "cylRefillB": 250.0,
-    "hrSalary": null
+    "cylRefillB": 250.0
    }
   },
   {
    "id": "F74",
    "state": "Punjab",
    "facilityType": "Facility",
-   "oxBeds": 180.0,
    "bedBand": "60+",
    "sources": {
     "psa": true,
@@ -2379,15 +2232,13 @@
    "metrics": {
     "psaPowerPerLpm": 0.075,
     "cylRefillD": 190.0,
-    "cylRefillB": 80.0,
-    "hrSalary": null
+    "cylRefillB": 80.0
    }
   },
   {
    "id": "F75",
    "state": "Punjab",
    "facilityType": "Facility",
-   "oxBeds": 20.0,
    "bedBand": "10–29",
    "sources": {
     "psa": false,
@@ -2411,15 +2262,13 @@
    "metrics": {
     "psaPowerPerLpm": null,
     "cylRefillD": 220.0,
-    "cylRefillB": 250.0,
-    "hrSalary": null
+    "cylRefillB": 250.0
    }
   },
   {
    "id": "F76",
    "state": "Punjab",
    "facilityType": "Facility",
-   "oxBeds": 10.0,
    "bedBand": "10–29",
    "sources": {
     "psa": false,
@@ -2443,15 +2292,13 @@
    "metrics": {
     "psaPowerPerLpm": null,
     "cylRefillD": 380.0,
-    "cylRefillB": 233.0,
-    "hrSalary": null
+    "cylRefillB": 233.0
    }
   },
   {
    "id": "F77",
    "state": "Punjab",
    "facilityType": "Facility",
-   "oxBeds": 50.0,
    "bedBand": "30–59",
    "sources": {
     "psa": true,
@@ -2475,15 +2322,13 @@
    "metrics": {
     "psaPowerPerLpm": 0.528,
     "cylRefillD": 363.0,
-    "cylRefillB": 227.0,
-    "hrSalary": null
+    "cylRefillB": 227.0
    }
   },
   {
    "id": "F78",
    "state": "Punjab",
    "facilityType": "Facility",
-   "oxBeds": 38.0,
    "bedBand": "30–59",
    "sources": {
     "psa": true,
@@ -2507,15 +2352,13 @@
    "metrics": {
     "psaPowerPerLpm": 0.182,
     "cylRefillD": 400.0,
-    "cylRefillB": 220.0,
-    "hrSalary": null
+    "cylRefillB": 220.0
    }
   },
   {
    "id": "F79",
    "state": "Punjab",
    "facilityType": "Facility",
-   "oxBeds": 60.0,
    "bedBand": "60+",
    "sources": {
     "psa": true,
@@ -2539,15 +2382,13 @@
    "metrics": {
     "psaPowerPerLpm": 0.1163,
     "cylRefillD": 430.0,
-    "cylRefillB": 217.0,
-    "hrSalary": null
+    "cylRefillB": 217.0
    }
   },
   {
    "id": "F80",
    "state": "Punjab",
    "facilityType": "Facility",
-   "oxBeds": 6.0,
    "bedBand": "<10",
    "sources": {
     "psa": false,
@@ -2571,15 +2412,13 @@
    "metrics": {
     "psaPowerPerLpm": null,
     "cylRefillD": 0.0,
-    "cylRefillB": 192.0,
-    "hrSalary": null
+    "cylRefillB": 192.0
    }
   },
   {
    "id": "F81",
    "state": "Chhattisgarh",
    "facilityType": "Facility",
-   "oxBeds": null,
    "bedBand": null,
    "sources": {
     "psa": false,
@@ -2603,15 +2442,13 @@
    "metrics": {
     "psaPowerPerLpm": null,
     "cylRefillD": 0.0,
-    "cylRefillB": 0.0,
-    "hrSalary": null
+    "cylRefillB": 0.0
    }
   },
   {
    "id": "F82",
    "state": "Punjab",
    "facilityType": "Facility",
-   "oxBeds": 45.0,
    "bedBand": "30–59",
    "sources": {
     "psa": true,
@@ -2635,15 +2472,13 @@
    "metrics": {
     "psaPowerPerLpm": 0.36,
     "cylRefillD": 200.0,
-    "cylRefillB": 150.0,
-    "hrSalary": null
+    "cylRefillB": 150.0
    }
   },
   {
    "id": "F83",
    "state": "Chhattisgarh",
    "facilityType": "Facility",
-   "oxBeds": 120.0,
    "bedBand": "60+",
    "sources": {
     "psa": true,
@@ -2667,15 +2502,13 @@
    "metrics": {
     "psaPowerPerLpm": -1.332,
     "cylRefillD": 350.0,
-    "cylRefillB": 120.0,
-    "hrSalary": null
+    "cylRefillB": 120.0
    }
   },
   {
    "id": "F84",
    "state": "Chhattisgarh",
    "facilityType": "Facility",
-   "oxBeds": null,
    "bedBand": null,
    "sources": {
     "psa": false,
@@ -2699,15 +2532,13 @@
    "metrics": {
     "psaPowerPerLpm": null,
     "cylRefillD": 370.0,
-    "cylRefillB": 90.0,
-    "hrSalary": null
+    "cylRefillB": 90.0
    }
   },
   {
    "id": "F85",
    "state": "Chhattisgarh",
    "facilityType": "Facility",
-   "oxBeds": 210.0,
    "bedBand": "60+",
    "sources": {
     "psa": true,
@@ -2731,15 +2562,13 @@
    "metrics": {
     "psaPowerPerLpm": -9.62,
     "cylRefillD": 365.0,
-    "cylRefillB": 85.0,
-    "hrSalary": null
+    "cylRefillB": 85.0
    }
   },
   {
    "id": "F86",
    "state": "Punjab",
    "facilityType": "Facility",
-   "oxBeds": 160.0,
    "bedBand": "60+",
    "sources": {
     "psa": true,
@@ -2763,15 +2592,13 @@
    "metrics": {
     "psaPowerPerLpm": 0.2002,
     "cylRefillD": 383.0,
-    "cylRefillB": 227.0,
-    "hrSalary": null
+    "cylRefillB": 227.0
    }
   },
   {
    "id": "F87",
    "state": "Chhattisgarh",
    "facilityType": "Facility",
-   "oxBeds": null,
    "bedBand": null,
    "sources": {
     "psa": false,
@@ -2795,15 +2622,13 @@
    "metrics": {
     "psaPowerPerLpm": null,
     "cylRefillD": 380.0,
-    "cylRefillB": 110.0,
-    "hrSalary": null
+    "cylRefillB": 110.0
    }
   },
   {
    "id": "F88",
    "state": "Chhattisgarh",
    "facilityType": "Facility",
-   "oxBeds": 133.0,
    "bedBand": "60+",
    "sources": {
     "psa": true,
@@ -2827,15 +2652,13 @@
    "metrics": {
     "psaPowerPerLpm": -0.888,
     "cylRefillD": 360.0,
-    "cylRefillB": 85.0,
-    "hrSalary": null
+    "cylRefillB": 85.0
    }
   },
   {
    "id": "F89",
    "state": "Chhattisgarh",
    "facilityType": "Facility",
-   "oxBeds": 200.0,
    "bedBand": "60+",
    "sources": {
     "psa": true,
@@ -2859,15 +2682,13 @@
    "metrics": {
     "psaPowerPerLpm": 0.1408,
     "cylRefillD": 180.0,
-    "cylRefillB": 38.0,
-    "hrSalary": null
+    "cylRefillB": 38.0
    }
   },
   {
    "id": "F90",
    "state": "Chhattisgarh",
    "facilityType": "Facility",
-   "oxBeds": 100.0,
    "bedBand": "60+",
    "sources": {
     "psa": true,
@@ -2891,15 +2712,13 @@
    "metrics": {
     "psaPowerPerLpm": 0.075,
     "cylRefillD": 400.0,
-    "cylRefillB": 180.0,
-    "hrSalary": null
+    "cylRefillB": 180.0
    }
   },
   {
    "id": "F91",
    "state": "Chhattisgarh",
    "facilityType": "Facility",
-   "oxBeds": 100.0,
    "bedBand": "60+",
    "sources": {
     "psa": true,
@@ -2923,15 +2742,13 @@
    "metrics": {
     "psaPowerPerLpm": 0.888,
     "cylRefillD": 350.0,
-    "cylRefillB": 250.0,
-    "hrSalary": null
+    "cylRefillB": 250.0
    }
   },
   {
    "id": "F92",
    "state": "Chhattisgarh",
    "facilityType": "Facility",
-   "oxBeds": 3.0,
    "bedBand": "<10",
    "sources": {
     "psa": false,
@@ -2955,8 +2772,7 @@
    "metrics": {
     "psaPowerPerLpm": null,
     "cylRefillD": 285.0,
-    "cylRefillB": 0.0,
-    "hrSalary": null
+    "cylRefillB": 0.0
    }
   }
  ],
@@ -3131,7 +2947,6 @@
    350.0,
    450.0
   ],
-  "hrSalary": [],
   "lmoRental": [
    7000.0,
    41102.0,

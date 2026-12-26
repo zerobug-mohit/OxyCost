@@ -7,7 +7,6 @@ export interface PeerFacility {
   id: string
   state: string
   facilityType: string
-  oxBeds: number | null
   bedBand: string | null
   sources: { psa: boolean; lmo: boolean; cylinder: boolean; oc: boolean }
   output: { psa: number; lmo: number; cylinder: number; oc: number; total: number }
@@ -18,7 +17,6 @@ export interface PeerFacility {
     psaPowerPerLpm: number | null
     cylRefillD: number | null
     cylRefillB: number | null
-    hrSalary: number | null
   }
 }
 
@@ -35,7 +33,6 @@ export interface BenchmarkData {
     psaPowerPerLpm: number[]
     cylRefillD: number[]
     cylRefillB: number[]
-    hrSalary: number[]
     lmoRental: number[]
     perCuM: { psa: number[]; lmo: number[]; cylinder: number[] }
   }

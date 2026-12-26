@@ -93,7 +93,6 @@ export interface FacilityVector {
   techs: number
   priceD: number
   priceB: number
-  salaryPerTech: number
 }
 
 /** Confidence band for display. */
@@ -223,7 +222,10 @@ export interface StateRateProfile {
   n: number
   cylRefillD: number | null
   cylRefillB: number | null
+  /** Pooled, rounded median pay. Never a single facility's figure. */
   salaryContractTech: number | null
+  /** Which pool the pay figure comes from (small states use the national one). */
+  salaryBasis: 'state' | 'national' | null
 }
 
 export interface StateResultConfidence {

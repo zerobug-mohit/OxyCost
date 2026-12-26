@@ -194,8 +194,7 @@
    "bhu": 124,
    "techs": 1.0,
    "priceD": 450,
-   "priceB": 250,
-   "salaryPerTech": null
+   "priceB": 250
   },
   {
    "state": "Madhya Pradesh",
@@ -217,8 +216,7 @@
    "bhu": 0,
    "techs": 3.0,
    "priceD": 0,
-   "priceB": 0,
-   "salaryPerTech": null
+   "priceB": 0
   },
   {
    "state": "Madhya Pradesh",
@@ -240,8 +238,7 @@
    "bhu": 30,
    "techs": 1.0,
    "priceD": 700,
-   "priceB": 350,
-   "salaryPerTech": null
+   "priceB": 350
   },
   {
    "state": "Madhya Pradesh",
@@ -263,8 +260,7 @@
    "bhu": 321,
    "techs": 1.0,
    "priceD": 660,
-   "priceB": 450,
-   "salaryPerTech": null
+   "priceB": 450
   },
   {
    "state": "Chhattisgarh",
@@ -286,8 +282,7 @@
    "bhu": 0,
    "techs": 0,
    "priceD": 290,
-   "priceB": 141,
-   "salaryPerTech": null
+   "priceB": 141
   },
   {
    "state": "Madhya Pradesh",
@@ -309,8 +304,7 @@
    "bhu": 220,
    "techs": 2.0,
    "priceD": 400,
-   "priceB": 190,
-   "salaryPerTech": null
+   "priceB": 190
   },
   {
    "state": "Madhya Pradesh",
@@ -332,8 +326,7 @@
    "bhu": 60,
    "techs": 1.0,
    "priceD": 350,
-   "priceB": 150,
-   "salaryPerTech": null
+   "priceB": 150
   },
   {
    "state": "Madhya Pradesh",
@@ -355,8 +348,7 @@
    "bhu": 267,
    "techs": 2.0,
    "priceD": 229,
-   "priceB": 114,
-   "salaryPerTech": null
+   "priceB": 114
   },
   {
    "state": "Punjab",
@@ -378,8 +370,7 @@
    "bhu": 99,
    "techs": 1.0,
    "priceD": 250,
-   "priceB": 0,
-   "salaryPerTech": null
+   "priceB": 0
   },
   {
    "state": "Punjab",
@@ -401,8 +392,7 @@
    "bhu": 0,
    "techs": 1.0,
    "priceD": 500,
-   "priceB": 0,
-   "salaryPerTech": null
+   "priceB": 0
   },
   {
    "state": "Punjab",
@@ -424,8 +414,7 @@
    "bhu": 63,
    "techs": 1.0,
    "priceD": 300,
-   "priceB": 150,
-   "salaryPerTech": null
+   "priceB": 150
   },
   {
    "state": "Punjab",
@@ -447,8 +436,7 @@
    "bhu": 2,
    "techs": 0,
    "priceD": 0,
-   "priceB": 94,
-   "salaryPerTech": null
+   "priceB": 94
   },
   {
    "state": "Chhattisgarh",
@@ -470,8 +458,7 @@
    "bhu": 40,
    "techs": 2.0,
    "priceD": 0,
-   "priceB": 134,
-   "salaryPerTech": null
+   "priceB": 134
   },
   {
    "state": "Punjab",
@@ -493,8 +480,7 @@
    "bhu": 0,
    "techs": 2.0,
    "priceD": 520,
-   "priceB": 180,
-   "salaryPerTech": null
+   "priceB": 180
   },
   {
    "state": "Madhya Pradesh",
@@ -516,8 +502,7 @@
    "bhu": 0,
    "techs": 0,
    "priceD": 0,
-   "priceB": 300,
-   "salaryPerTech": null
+   "priceB": 300
   },
   {
    "state": "Punjab",
@@ -539,8 +524,7 @@
    "bhu": 35,
    "techs": 2.0,
    "priceD": 392,
-   "priceB": 252,
-   "salaryPerTech": null
+   "priceB": 252
   },
   {
    "state": "Chhattisgarh",
@@ -562,8 +546,7 @@
    "bhu": 0,
    "techs": 0,
    "priceD": 0,
-   "priceB": 120,
-   "salaryPerTech": null
+   "priceB": 120
   },
   {
    "state": "Punjab",
@@ -585,8 +568,7 @@
    "bhu": 45,
    "techs": 0,
    "priceD": 315,
-   "priceB": 158,
-   "salaryPerTech": null
+   "priceB": 158
   },
   {
    "state": "Madhya Pradesh",
@@ -608,8 +590,7 @@
    "bhu": 0,
    "techs": 0,
    "priceD": 500,
-   "priceB": 165,
-   "salaryPerTech": null
+   "priceB": 165
   },
   {
    "state": "Madhya Pradesh",
@@ -631,8 +612,7 @@
    "bhu": 180,
    "techs": 1.0,
    "priceD": 0,
-   "priceB": 0,
-   "salaryPerTech": null
+   "priceB": 0
   },
   {
    "state": "Punjab",
@@ -654,8 +634,7 @@
    "bhu": 48,
    "techs": 2.0,
    "priceD": 324,
-   "priceB": 100,
-   "salaryPerTech": null
+   "priceB": 100
   },
   {
    "state": "Madhya Pradesh",
@@ -677,8 +656,7 @@
    "bhu": 0,
    "techs": 0,
    "priceD": 150,
-   "priceB": 350,
-   "salaryPerTech": null
+   "priceB": 350
   },
   {
    "state": "Madhya Pradesh",
@@ -700,8 +678,7 @@
    "bhu": 0,
    "techs": 0,
    "priceD": 0,
-   "priceB": 105,
-   "salaryPerTech": null
+   "priceB": 105
   },
   {
    "state": "Madhya Pradesh",
@@ -723,8 +700,7 @@
    "bhu": 0,
    "techs": 0,
    "priceD": 0,
-   "priceB": 160,
-   "salaryPerTech": null
+   "priceB": 160
   },
   {
    "state": "Madhya Pradesh",
@@ -746,8 +722,7 @@
    "bhu": 0,
    "techs": 0,
    "priceD": 183,
-   "priceB": 63,
-   "salaryPerTech": null
+   "priceB": 63
   },
   {
    "state": "Punjab",
@@ -769,8 +744,7 @@
    "bhu": 0,
    "techs": 0,
    "priceD": 262,
-   "priceB": 158,
-   "salaryPerTech": null
+   "priceB": 158
   },
   {
    "state": "Punjab",
@@ -792,8 +766,7 @@
    "bhu": 30,
    "techs": 2.0,
    "priceD": 250,
-   "priceB": 150,
-   "salaryPerTech": null
+   "priceB": 150
   },
   {
    "state": "Punjab",
@@ -815,8 +788,7 @@
    "bhu": 44,
    "techs": 0,
    "priceD": 378,
-   "priceB": 212,
-   "salaryPerTech": null
+   "priceB": 212
   },
   {
    "state": "Punjab",
@@ -838,8 +810,7 @@
    "bhu": 100,
    "techs": 2.0,
    "priceD": 284,
-   "priceB": 0,
-   "salaryPerTech": null
+   "priceB": 0
   },
   {
    "state": "Chhattisgarh",
@@ -861,8 +832,7 @@
    "bhu": 0,
    "techs": 0,
    "priceD": 0,
-   "priceB": 200,
-   "salaryPerTech": null
+   "priceB": 200
   },
   {
    "state": "Punjab",
@@ -884,8 +854,7 @@
    "bhu": 50,
    "techs": 0,
    "priceD": 346,
-   "priceB": 231,
-   "salaryPerTech": null
+   "priceB": 231
   },
   {
    "state": "Madhya Pradesh",
@@ -907,8 +876,7 @@
    "bhu": 0,
    "techs": 1.0,
    "priceD": 390,
-   "priceB": 238,
-   "salaryPerTech": null
+   "priceB": 238
   },
   {
    "state": "Madhya Pradesh",
@@ -930,8 +898,7 @@
    "bhu": 0,
    "techs": 0,
    "priceD": 0,
-   "priceB": 0,
-   "salaryPerTech": null
+   "priceB": 0
   },
   {
    "state": "Madhya Pradesh",
@@ -953,8 +920,7 @@
    "bhu": 110,
    "techs": 2.0,
    "priceD": 245,
-   "priceB": 132,
-   "salaryPerTech": null
+   "priceB": 132
   },
   {
    "state": "Madhya Pradesh",
@@ -976,8 +942,7 @@
    "bhu": 0,
    "techs": 0,
    "priceD": 0,
-   "priceB": 0,
-   "salaryPerTech": null
+   "priceB": 0
   },
   {
    "state": "Madhya Pradesh",
@@ -999,8 +964,7 @@
    "bhu": 0,
    "techs": 0,
    "priceD": 0,
-   "priceB": 0,
-   "salaryPerTech": null
+   "priceB": 0
   },
   {
    "state": "Punjab",
@@ -1022,8 +986,7 @@
    "bhu": 120,
    "techs": 2.0,
    "priceD": 315,
-   "priceB": 77,
-   "salaryPerTech": null
+   "priceB": 77
   },
   {
    "state": "Madhya Pradesh",
@@ -1045,8 +1008,7 @@
    "bhu": 50,
    "techs": 0,
    "priceD": 0,
-   "priceB": 0,
-   "salaryPerTech": null
+   "priceB": 0
   },
   {
    "state": "Madhya Pradesh",
@@ -1068,8 +1030,7 @@
    "bhu": 275,
    "techs": 2.0,
    "priceD": 450,
-   "priceB": 350,
-   "salaryPerTech": null
+   "priceB": 350
   },
   {
    "state": "Madhya Pradesh",
@@ -1091,8 +1052,7 @@
    "bhu": 275,
    "techs": 0,
    "priceD": 450,
-   "priceB": 350,
-   "salaryPerTech": null
+   "priceB": 350
   },
   {
    "state": "Madhya Pradesh",
@@ -1114,8 +1074,7 @@
    "bhu": 245,
    "techs": 2.0,
    "priceD": 364,
-   "priceB": 214,
-   "salaryPerTech": null
+   "priceB": 214
   },
   {
    "state": "Madhya Pradesh",
@@ -1137,8 +1096,7 @@
    "bhu": 14,
    "techs": 1.0,
    "priceD": 0,
-   "priceB": 0,
-   "salaryPerTech": null
+   "priceB": 0
   },
   {
    "state": "Madhya Pradesh",
@@ -1160,8 +1118,7 @@
    "bhu": 0,
    "techs": 1.0,
    "priceD": 0,
-   "priceB": 0,
-   "salaryPerTech": null
+   "priceB": 0
   },
   {
    "state": "Madhya Pradesh",
@@ -1183,8 +1140,7 @@
    "bhu": 182,
    "techs": 3.0,
    "priceD": 297,
-   "priceB": 94,
-   "salaryPerTech": null
+   "priceB": 94
   },
   {
    "state": "Madhya Pradesh",
@@ -1206,8 +1162,7 @@
    "bhu": 100,
    "techs": 1.0,
    "priceD": 0,
-   "priceB": 0,
-   "salaryPerTech": null
+   "priceB": 0
   },
   {
    "state": "Madhya Pradesh",
@@ -1229,8 +1184,7 @@
    "bhu": 0,
    "techs": 0,
    "priceD": 0,
-   "priceB": 180,
-   "salaryPerTech": null
+   "priceB": 180
   },
   {
    "state": "Madhya Pradesh",
@@ -1252,8 +1206,7 @@
    "bhu": 14,
    "techs": 0,
    "priceD": 0,
-   "priceB": 195,
-   "salaryPerTech": null
+   "priceB": 195
   },
   {
    "state": "Madhya Pradesh",
@@ -1275,8 +1228,7 @@
    "bhu": 0,
    "techs": 0,
    "priceD": 0,
-   "priceB": 0,
-   "salaryPerTech": null
+   "priceB": 0
   },
   {
    "state": "Punjab",
@@ -1298,8 +1250,7 @@
    "bhu": 42,
    "techs": 0,
    "priceD": 315,
-   "priceB": 0,
-   "salaryPerTech": null
+   "priceB": 0
   },
   {
    "state": "Madhya Pradesh",
@@ -1321,8 +1272,7 @@
    "bhu": 50,
    "techs": 1.0,
    "priceD": 0,
-   "priceB": 0,
-   "salaryPerTech": null
+   "priceB": 0
   },
   {
    "state": "Punjab",
@@ -1344,8 +1294,7 @@
    "bhu": 100,
    "techs": 2.0,
    "priceD": 500,
-   "priceB": 200,
-   "salaryPerTech": null
+   "priceB": 200
   },
   {
    "state": "Punjab",
@@ -1367,8 +1316,7 @@
    "bhu": 0,
    "techs": 0,
    "priceD": 380,
-   "priceB": 200,
-   "salaryPerTech": null
+   "priceB": 200
   },
   {
    "state": "Punjab",
@@ -1390,8 +1338,7 @@
    "bhu": 100,
    "techs": 0,
    "priceD": 396,
-   "priceB": 194,
-   "salaryPerTech": null
+   "priceB": 194
   },
   {
    "state": "Madhya Pradesh",
@@ -1413,8 +1360,7 @@
    "bhu": 0,
    "techs": 0,
    "priceD": 0,
-   "priceB": 0,
-   "salaryPerTech": null
+   "priceB": 0
   },
   {
    "state": "Madhya Pradesh",
@@ -1436,8 +1382,7 @@
    "bhu": 0,
    "techs": 1.0,
    "priceD": 0,
-   "priceB": 0,
-   "salaryPerTech": null
+   "priceB": 0
   },
   {
    "state": "Madhya Pradesh",
@@ -1459,8 +1404,7 @@
    "bhu": 0,
    "techs": 0,
    "priceD": 0,
-   "priceB": 150,
-   "salaryPerTech": null
+   "priceB": 150
   },
   {
    "state": "Madhya Pradesh",
@@ -1482,8 +1426,7 @@
    "bhu": 16,
    "techs": 1.0,
    "priceD": 620,
-   "priceB": 150,
-   "salaryPerTech": null
+   "priceB": 150
   },
   {
    "state": "Madhya Pradesh",
@@ -1505,8 +1448,7 @@
    "bhu": 0,
    "techs": 0,
    "priceD": 350,
-   "priceB": 150,
-   "salaryPerTech": null
+   "priceB": 150
   },
   {
    "state": "Chhattisgarh",
@@ -1528,8 +1470,7 @@
    "bhu": 80,
    "techs": 3.0,
    "priceD": 209,
-   "priceB": 122,
-   "salaryPerTech": null
+   "priceB": 122
   },
   {
    "state": "Madhya Pradesh",
@@ -1551,8 +1492,7 @@
    "bhu": 0,
    "techs": 2.0,
    "priceD": 450,
-   "priceB": 150,
-   "salaryPerTech": null
+   "priceB": 150
   },
   {
    "state": "Madhya Pradesh",
@@ -1574,8 +1514,7 @@
    "bhu": 0,
    "techs": 1.0,
    "priceD": 249,
-   "priceB": 110,
-   "salaryPerTech": null
+   "priceB": 110
   },
   {
    "state": "Madhya Pradesh",
@@ -1597,8 +1536,7 @@
    "bhu": 205,
    "techs": 2.0,
    "priceD": 350,
-   "priceB": 150,
-   "salaryPerTech": null
+   "priceB": 150
   },
   {
    "state": "Madhya Pradesh",
@@ -1620,8 +1558,7 @@
    "bhu": 0,
    "techs": 1.0,
    "priceD": 0,
-   "priceB": 145,
-   "salaryPerTech": null
+   "priceB": 145
   },
   {
    "state": "Chhattisgarh",
@@ -1643,8 +1580,7 @@
    "bhu": 129,
    "techs": 2.0,
    "priceD": 250,
-   "priceB": 141,
-   "salaryPerTech": null
+   "priceB": 141
   },
   {
    "state": "Chhattisgarh",
@@ -1666,8 +1602,7 @@
    "bhu": 100,
    "techs": 1.0,
    "priceD": 300,
-   "priceB": 250,
-   "salaryPerTech": null
+   "priceB": 250
   },
   {
    "state": "Punjab",
@@ -1689,8 +1624,7 @@
    "bhu": 107,
    "techs": 2.0,
    "priceD": 190,
-   "priceB": 80,
-   "salaryPerTech": null
+   "priceB": 80
   },
   {
    "state": "Punjab",
@@ -1712,8 +1646,7 @@
    "bhu": 0,
    "techs": 0,
    "priceD": 220,
-   "priceB": 250,
-   "salaryPerTech": null
+   "priceB": 250
   },
   {
    "state": "Punjab",
@@ -1735,8 +1668,7 @@
    "bhu": 0,
    "techs": 0,
    "priceD": 380,
-   "priceB": 233,
-   "salaryPerTech": null
+   "priceB": 233
   },
   {
    "state": "Punjab",
@@ -1758,8 +1690,7 @@
    "bhu": 31,
    "techs": 2.0,
    "priceD": 363,
-   "priceB": 227,
-   "salaryPerTech": null
+   "priceB": 227
   },
   {
    "state": "Punjab",
@@ -1781,8 +1712,7 @@
    "bhu": 7,
    "techs": 2.0,
    "priceD": 400,
-   "priceB": 220,
-   "salaryPerTech": null
+   "priceB": 220
   },
   {
    "state": "Punjab",
@@ -1804,8 +1734,7 @@
    "bhu": 8,
    "techs": 1.0,
    "priceD": 430,
-   "priceB": 217,
-   "salaryPerTech": null
+   "priceB": 217
   },
   {
    "state": "Punjab",
@@ -1827,8 +1756,7 @@
    "bhu": 0,
    "techs": 0,
    "priceD": 0,
-   "priceB": 192,
-   "salaryPerTech": null
+   "priceB": 192
   },
   {
    "state": "Punjab",
@@ -1850,8 +1778,7 @@
    "bhu": 45,
    "techs": 2.0,
    "priceD": 200,
-   "priceB": 150,
-   "salaryPerTech": null
+   "priceB": 150
   },
   {
    "state": "Chhattisgarh",
@@ -1873,8 +1800,7 @@
    "bhu": 120,
    "techs": 0,
    "priceD": 350,
-   "priceB": 120,
-   "salaryPerTech": null
+   "priceB": 120
   },
   {
    "state": "Chhattisgarh",
@@ -1896,8 +1822,7 @@
    "bhu": 210,
    "techs": 3.0,
    "priceD": 365,
-   "priceB": 85,
-   "salaryPerTech": null
+   "priceB": 85
   },
   {
    "state": "Punjab",
@@ -1919,8 +1844,7 @@
    "bhu": 140,
    "techs": 1.0,
    "priceD": 383,
-   "priceB": 227,
-   "salaryPerTech": null
+   "priceB": 227
   },
   {
    "state": "Chhattisgarh",
@@ -1942,8 +1866,7 @@
    "bhu": 133,
    "techs": 3.0,
    "priceD": 360,
-   "priceB": 85,
-   "salaryPerTech": null
+   "priceB": 85
   },
   {
    "state": "Chhattisgarh",
@@ -1965,8 +1888,7 @@
    "bhu": 200,
    "techs": 1.0,
    "priceD": 180,
-   "priceB": 38,
-   "salaryPerTech": null
+   "priceB": 38
   },
   {
    "state": "Chhattisgarh",
@@ -1988,8 +1910,7 @@
    "bhu": 20,
    "techs": 0,
    "priceD": 400,
-   "priceB": 180,
-   "salaryPerTech": null
+   "priceB": 180
   },
   {
    "state": "Chhattisgarh",
@@ -2011,8 +1932,7 @@
    "bhu": 130,
    "techs": 0,
    "priceD": 350,
-   "priceB": 250,
-   "salaryPerTech": null
+   "priceB": 250
   },
   {
    "state": "Chhattisgarh",
@@ -2034,8 +1954,7 @@
    "bhu": 0,
    "techs": 0,
    "priceD": 285,
-   "priceB": 0,
-   "salaryPerTech": null
+   "priceB": 0
   }
  ],
  "stateRates": {
@@ -2043,25 +1962,29 @@
    "n": 14,
    "cylRefillD": 300,
    "cylRefillB": 134,
-   "salaryContractTech": 12000
+   "salaryContractTech": 12000,
+   "salaryBasis": "national"
   },
   "Madhya Pradesh": {
    "n": 40,
    "cylRefillD": 377,
    "cylRefillB": 160,
-   "salaryContractTech": 11500
+   "salaryContractTech": 11500,
+   "salaryBasis": "state"
   },
   "Punjab": {
    "n": 27,
    "cylRefillD": 346,
    "cylRefillB": 194,
-   "salaryContractTech": 13500
+   "salaryContractTech": 13500,
+   "salaryBasis": "state"
   },
   "All states": {
    "n": 81,
    "cylRefillD": 350,
    "cylRefillB": 160,
-   "salaryContractTech": 12000
+   "salaryContractTech": 12000,
+   "salaryBasis": "national"
   }
  },
  "rates": {

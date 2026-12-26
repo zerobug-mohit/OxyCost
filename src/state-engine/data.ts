@@ -75,7 +75,6 @@ export const FIELD_SAMPLES: Record<string, number[]> = (() => {
     // Rate-field distributions (facility-level values the survey recorded).
     cylRefillD: pos(F.map((f) => f.priceD)),
     cylRefillB: pos(F.map((f) => f.priceB)),
-    salaryContractTech: pos(F.map((f) => f.salaryPerTech)),
   }
 })()
 

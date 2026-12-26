@@ -8,7 +8,8 @@ Run manually whenever the survey is refreshed:
 Output: src/data/facilities.json  (anonymized — no facility names or districts).
 
 Anonymization: each facility is reduced to "facility type · bed band · state".
-Names (DH names) and districts are dropped.
+Names (DH names) and districts are dropped. Exact bed counts are reduced to the
+bed band, and pay (HR salary) is never read or written: see scripts/privacy.py.
 """
 import io, json, os, statistics as st, warnings
 warnings.filterwarnings("ignore")
@@ -95,7 +96,6 @@ def main():
             "ocLow": int(num(r[43]) or 0),
             "cylRefillD": num(r[25]),
             "cylRefillB": num(r[26]),
-            "hrSalary": num(r[61]),
             "cylSpend": cyl_spend,
             # accumulators
             "_psaOut": 0.0, "_lmoOut": 0.0,
@@ -183,7 +183,6 @@ def main():
             "id": f"F{i + 1:02d}",
             "state": d["state"],
             "facilityType": d["facilityType"],
-            "oxBeds": d["oxBeds"],
             "bedBand": d["bedBand"],
             "sources": {
                 "psa": d["psaCount"] > 0,
@@ -198,7 +197,6 @@ def main():
                 "psaPowerPerLpm": round(psa_ppl, 4) if psa_ppl else None,
                 "cylRefillD": d["cylRefillD"] if d["cylRefillD"] not in (None, 888) else None,
                 "cylRefillB": d["cylRefillB"] if d["cylRefillB"] not in (None, 888) else None,
-                "hrSalary": d["hrSalary"],
             },
         })
 
@@ -207,7 +205,6 @@ def main():
         "psaPowerPerLpm": sorted(clean([f["metrics"]["psaPowerPerLpm"] for f in facilities], 0.02, 0.5)),
         "cylRefillD": sorted(clean([f["metrics"]["cylRefillD"] for f in facilities], 50, 1500, drop=(888,))),
         "cylRefillB": sorted(clean([f["metrics"]["cylRefillB"] for f in facilities], 20, 1500, drop=(888,))),
-        "hrSalary": sorted(clean([f["metrics"]["hrSalary"] for f in facilities], 1000, 500000)),
         "lmoRental": sorted(clean(rentals_all, 1000, 300000)),
         "perCuM": {k: sorted(v) for k, v in perCuM.items()},
     }

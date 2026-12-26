@@ -42,6 +42,10 @@ export function percentile(sorted: number[], p: number): number {
 
 // --- 1. Peer matching --------------------------------------------------------
 
+/** Representative size per bed band: exact bed counts are not published. */
+const BAND_BEDS: Record<string, number> = { '<10': 5, '10–29': 20, '30–59': 45, '60+': 100 }
+const bandBeds = (f: PeerFacility): number => (f.bedBand ? (BAND_BEDS[f.bedBand] ?? 0) : 0)
+
 /**
  * Nearest facilities to the user's profile. Matches on size (oxygen beds if
  * given, else monthly demand vs the peer's total output) and source-mix overlap.
@@ -53,12 +57,12 @@ export function findPeers(
 ): PeerMatch[] {
   const useBeds = (profile.oxBeds ?? 0) > 0
   const pool = data.facilities.filter(
-    (f) => f.primary && (useBeds ? (f.oxBeds ?? 0) > 0 : f.output.total > 0),
+    (f) => f.primary && (useBeds ? bandBeds(f) > 0 : f.output.total > 0),
   )
   if (pool.length === 0) return []
 
   const userSize = useBeds ? (profile.oxBeds as number) : profile.demand
-  const facSize = (f: PeerFacility) => (useBeds ? (f.oxBeds as number) : f.output.total)
+  const facSize = (f: PeerFacility) => (useBeds ? bandBeds(f) : f.output.total)
   const maxSize = Math.max(userSize, ...pool.map(facSize), 1)
 
   return pool
@@ -141,7 +145,6 @@ export interface UserMetrics {
   cylRefillD?: number
   cylRefillB?: number
   psaPowerPerLpm?: number[]
-  hrSalary?: number
   lmoRental?: number[]
 }
 
@@ -187,7 +190,6 @@ export type MetricKey =
   | 'cylRefillD'
   | 'cylRefillB'
   | 'psaPowerPerLpm'
-  | 'hrSalary'
   | 'lmoRental'
 
 // All these metrics are "lower is cheaper/better". `advice` is appended only
@@ -196,7 +198,6 @@ const METRIC_ADVICE: Record<MetricKey, string> = {
   cylRefillD: 'Worth renegotiating the supplier rate.',
   cylRefillB: 'Worth renegotiating the supplier rate.',
   psaPowerPerLpm: 'Check plant loading / efficiency.',
-  hrSalary: 'Confirm this is the full oxygen-team cost.',
   lmoRental: 'Review the rental contract.',
 }
 
@@ -271,15 +272,6 @@ export function inputFlags(m: UserMetrics, data: BenchmarkData = BENCHMARK): Fla
       'is cheaper than ~90% of peers',
     ),
   )
-  flags.push(
-    highLowFlag(
-      'Technician / HR salary',
-      m.hrSalary,
-      d.hrSalary,
-      (v) => `${inr(v)}/mo`,
-      'Higher than most peers — confirm it is the full oxygen-team cost.',
-    ),
-  )
   for (const v of m.psaPowerPerLpm ?? []) {
     flags.push(
       highLowFlag(
@@ -336,7 +328,7 @@ export function bandFor(oxBeds: number | null): string | null {
 
 /** p25–p75 band for a named distribution, for empirical range hints. */
 export function rangeFor(
-  key: 'cylRefillD' | 'cylRefillB' | 'hrSalary' | 'lmoRental' | 'psaPowerPerLpm',
+  key: 'cylRefillD' | 'cylRefillB' | 'lmoRental' | 'psaPowerPerLpm',
   data: BenchmarkData = BENCHMARK,
 ): { p25: number; p75: number; median: number; n: number } | null {
   const arr = data.distributions[key]

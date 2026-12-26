@@ -70,9 +70,14 @@ scripts/
 
 The benchmarking dataset is built from a facility survey by
 `scripts/build_facilities.py`, which **anonymizes** each facility to
-`type · bed-band · state` — names and districts are dropped. **The raw survey
-spreadsheets are not committed** (they are git-ignored); only the anonymized
-`src/data/facilities.json` ships with the app. Preset defaults are drawn from the
+`type · bed-band · state` — names and districts are dropped.
+`scripts/build_state_profiles.py` keeps one equipment row per facility (state,
+bed counts, equipment, technician count and refill prices, no names) because the
+district estimate needs it. **Pay is never published per facility or person**:
+only a median rounded to ₹500 and pooled over at least 5 facilities, otherwise
+the national median is used (`scripts/privacy.py`). **The raw survey
+spreadsheets are not committed** (they are git-ignored); only the
+generated files in `src/data/` ship with the app. Preset defaults are drawn from the
 same assessment; PSA power ratings are industry benchmarks and concentrator
 per-unit costs are market estimates (see the in-app Methodology tab).
 
