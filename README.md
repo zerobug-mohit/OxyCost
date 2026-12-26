@@ -1,38 +1,34 @@
 # OxyCost
 
-**Facility-level oxygen source costing tool.** OxyCost helps public-health
-facilities decide the most cost-effective way to supply medical oxygen. You
-describe the facility's demand and its oxygen sources, and the tool returns a
-side-by-side **cost per cubic metre (cu m)** across all sources, a plain-language
-recommendation, and a comparison against real peer facilities.
+**What is the most affordable way to supply medical oxygen to a health facility, a district, or a state?**
 
-🔗 **Live app:** https://zerobug-mohit.github.io/OxyCost/
+[**Open the live tool**](https://zerobug-mohit.github.io/OxyCost/)
 
-> A planning aid, not a substitute for procurement quotations. Everything runs
-> client-side — no data leaves the browser.
+![Start page of OxyCost](docs/screenshot.png)
 
----
+You describe how much oxygen is needed and how it is supplied. OxyCost then compares the **cost per cubic meter** of four sources, gives a plain-language recommendation, and shows how similar facilities compare. It also estimates budgets for a district or state.
+
+> OxyCost is a planning aid and does not replace supplier quotations. Everything runs in your browser, and no data leaves it.
 
 ## Features
 
-- **Four sources, one comparison** — PSA plants, LMO, cylinders and oxygen
+- **Four sources, one comparison**: PSA plants, LMO, cylinders and oxygen
   concentrators, each costed per cu m with capex, opex and depreciation.
-- **Three cost views** — *opex only*, *capex + opex*, and *incremental* (marginal)
-  — reframe every figure for the decision at hand.
-- **Multi-unit fleets** — model any number of each source (e.g. 2 PSA plants + 1
+- **Three cost views**: *opex only*, *capex + opex*, and *incremental* (marginal), reframe every figure for the decision at hand.
+- **Multi-unit fleets**: model any number of each source (e.g. 2 PSA plants + 1
   LMO tank), each with its own inputs and identifier.
-- **Realistic engine** — compressor-run fraction & power split for PSA, part-load
+- **Realistic engine**: compressor-run fraction & power split for PSA, part-load
   utilization, LMO boil-off loss and multi-unit input (cu m / Nm³ / L / KL / kg),
   cylinder transport, deployed high/low-use concentrators, and a shared facility
   overhead (HR + MGPS) allocated across delivered oxygen.
-- **Decision support** — live demand-coverage bar, a synthesized recommendation,
+- **Decision support**: live demand-coverage bar, a synthesized recommendation,
   and interactive charts (cost-vs-volume crossovers, per-source bars, cost
   composition) with click-through, step-by-step calculations.
-- **Peer benchmarking** — an anonymized knowledge base from a WJCF facility-level
+- **Peer benchmarking**: an anonymized knowledge base from a WJCF facility-level
   assessment (92 facilities across Madhya Pradesh, Chhattisgarh & Punjab):
   facilities like yours, input reality-checks, cost percentiles, and mix/reliability
   patterns by facility size.
-- **Transparent** — a *How to use this model* guide and a *Methodology* tab
+- **Transparent**: a *How to use this model* guide and a *Methodology* tab
   documenting every formula, data source, and validation case.
 
 ## Tech stack
@@ -70,7 +66,7 @@ scripts/
 
 The benchmarking dataset is built from a facility survey by
 `scripts/build_facilities.py`, which **anonymizes** each facility to
-`type · bed-band · state` — names and districts are dropped.
+`type · bed-band · state`, names and districts are dropped.
 `scripts/build_state_profiles.py` keeps one equipment row per facility (state,
 bed counts, equipment, technician count and refill prices, no names) because the
 district estimate needs it. **Pay is never published per facility or person**:
