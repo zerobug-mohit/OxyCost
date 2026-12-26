@@ -37,7 +37,7 @@ recommendation, and a comparison against real peer facilities.
 
 ## Tech stack
 
-React 18 + TypeScript · Vite 5 · Recharts · Vitest. No backend, no database.
+React 18 + TypeScript · Vite 8 · Recharts · Vitest. No backend, no database.
 
 ## Getting started
 
@@ -48,7 +48,7 @@ npm test         # run the test suite
 npm run build    # type-check + production build to dist/
 ```
 
-> Requires Node 20+.
+> Requires Node 22.22+ or 24.15+ (the deployment uses 24).
 
 ## Project structure
 
