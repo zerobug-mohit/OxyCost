@@ -4,7 +4,7 @@
 
 [**Open the live tool**](https://zerobug-mohit.github.io/OxyCost/)
 
-![Start page of OxyCost](docs/screenshot.png)
+![OxyCost: oxygen inputs for a district beside the yearly budget and a chart of cost by source](docs/screenshot.png)
 
 You describe how much oxygen is needed and how it is supplied. OxyCost then compares the **cost per cubic meter** of four sources, gives a plain-language recommendation, and shows how similar facilities compare. It also estimates budgets for a district or state.
 
